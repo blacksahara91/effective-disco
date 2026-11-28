@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRkgEAABXRUJQVlA4IDwEAAAQEwCdASpAAEAAPmEkkEWkIaGWDVWYQAYEtjQ4KL4QDqlvodJ4sbqMzOhAbYzzAecd6ON5L9ADpLv85QO+WaIE44OpnASrl5J0DGcX6a9gP9ZutH6PDR9GA6mO/R5BRpyX9ku/JHs3k/Ng/7nKZdFppAyhpEs6Sv+u8lnhDRe3xXKFyn/s73qH2kkWwXhspLl8Qw27lbgRYgGOiefKIxH4AAD+/fE/XfXn+E5OflfNENrll4r2/XobuU9/K+OaXhTgB3oNABxPeJHI/eBd83WkD5+F7vMVPDSOtRExlFx1xrhFw1eDb+hpY9ACTMLElrgJnWfyjb0uHnei0q9BnoG95C0BpzHeUQJ9JlDHBE94JfLBtz1eB8M8yFqD78Daiem91tiHL8TIZb/qTslfVH30nSCEPZf8Jvlnu4yzo4LkJ0Q959DmSWCKu0M1OT1f6ZuQgJO7Poe1Wxl6FfM9OU2K+1OPB/ol8ALCqYsybqywtDUmCt9ialzXnWL0H+/yx8Z0UbVCoVwlMrUqGDRSxRFOuk1moFqAxObIGzm+7C7oOgWrfygHl3QASpPKL07P++EfXiKRVdVv1TbSzI1smtWg1IQFuWVIiTfAv1ZFfANZr69XW2wHpzKyqP0dRaWVSe/Ia4idOl+Jn+ifpaTX9h7FEfc7fM9779mnAInl3+3SwPWgJ08iy0u3aDThyWpIJPn1RYFhgoarmhiGv3u5zBkuZAbXxjdYKLz4gl2H0yDTiNtWkf1JLBVVS9UL1JKDFV/YEHWe5iMGEqgPMVH8e2c5Vo3EYPf1agBcQQhxPGO8WaBsi4WcyUHCsV6aLQYRojkUoVvtaKfiZZBY27nxEaXsZfwVXMIQUbGJlWnDC406C+aFsv3ON3Aix6N1ArPaGfXLmZjHgz1T6rCRDFJ5mgjnTGhsp2oNOFjIMGsmhqp95ksDx8hFy8ElQPA8qdnVBbh4eJzlzz1BivDKwUM17JvM8/dzUytKylo1kF2Ws/6lLBN3KtMNoZxSEusaw1edAW2sL+Dssi/Dp2kZ5w7oZPO1fYIgXXOYImM0YMVHHx3T04u8ttOWs36a89zhI4/9PQEGHYD0J1Lz/vWqh8mPT9LLmdjnb7LbejJ23IB9UuN6GaqSVukV9eZQRDc4EfZkQt0+iKVhWCzwV8VKQUiIoDrddr060dVMMcP7J5Kfg0hcmp4IvA3ATrb87AVVABW5yc9D9ETEON8AnW9nHTyluW989GhdzfDHK0GXDvMtg47Tq24BLRngnGMbwgzfrI56gRoe1dTk5obq1aaR5GTCAYeKa3HHLyH/04XZVN6bPx7dDjeEgAgf3GP4GPDnZGT/Kuolu9HVii4Y7fTsw4Xa59npFZHz/9hvzcaBbBtb64oTUd9qxwdr+/Ij2XKK346u4GfrLHpB9Jb8fjkspJANRgFjepM6WAN0zaP8mwAA" />
+    <title>Guitar Tab Player</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#6d14d6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Guitar Tab" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        color-scheme: light dark;
+        --page-bg: #6d14d6;
+        --page-bg-deep: #5a0fb8;
+        --panel: rgba(255,255,255,.10);
+        --panel-line: rgba(255,255,255,.22);
+        --ink: #ffffff;
+        --ink-dim: rgba(255,255,255,.78);
+        --staff-bg: #17171d;
+        --staff-line: #9a9aa4;
+        --pill-bg: #e9e9ec;
+        --pill-ink: #17171d;
+        --pill-live: #19d8b4;
+        --playhead: #17e6e6;
+        --accent: #17e6e6;
+        --btn-bg: #ffffff;
+        --btn-ink: #4a0d96;
+        --field-bg: rgba(0,0,0,.28);
+        --warn-bg: rgba(0,0,0,.30);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #5710ab;
+          --page-bg-deep: #430a86;
+          --panel: rgba(0,0,0,.22);
+          --panel-line: rgba(255,255,255,.16);
+          --field-bg: rgba(0,0,0,.38);
+          --warn-bg: rgba(0,0,0,.38);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Noto Sans Myanmar", "Archivo", system-ui, sans-serif;
+        background: linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 10px 12px 40px; }
+      .app-brand { display: flex; align-items: center; gap: 12px; padding: 4px 2px 12px; }
+      .app-brand img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; display: block; flex: 0 0 auto; border: 1px solid var(--panel-line); box-shadow: 0 2px 10px rgba(0,0,0,.28); background: #2a0a4a; }
+      .app-brand-text { min-width: 0; }
+      .app-brand h1 { margin: 0; font-family: "Archivo", "Noto Sans Myanmar", sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: .1px; }
+      .app-brand p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); }
+      @media (max-width: 520px) { .app-brand h1 { font-size: 18px; } .app-brand p { font-size: 13px; } }
+
+      /* ---------- Player (matches the reference video) ---------- */
+      .player {
+        background: var(--page-bg);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .play-progress {
+        height: 5px;
+        background: rgba(0,0,0,.35);
+      }
+      .play-progress > div {
+        height: 100%;
+        width: 0%;
+        background: var(--playhead);
+        transition: width .12s linear;
+      }
+      .player-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 10px 8px;
+      }
+      .play-btn {
+        flex: 0 0 auto;
+        width: 48px; height: 48px;
+        border: none; border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        display: grid; place-items: center;
+      }
+      .play-btn:active { background: rgba(255,255,255,.15); }
+      .play-btn svg { width: 30px; height: 30px; display: block; }
+      .speeds {
+        margin: 0 auto;
+        display: flex;
+        background: rgba(0,0,0,.28);
+        border-radius: 8px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .speeds button {
+        border: none;
+        background: transparent;
+        color: #fff;
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 6px 13px;
+        border-radius: 6px;
+        cursor: pointer;
+        min-height: 2.25rem;
+      }
+      .speeds button.on { background: #fff; color: #3d0a7d; }
+      .time-chip {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--ink-dim);
+        min-width: 74px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .staff-box {
+        background: var(--staff-bg);
+        position: relative;
+      }
+      canvas#staff { display: block; width: 100%; height: 218px; touch-action: pan-y; cursor: pointer; }
+      .staff-hint {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--ink-dim);
+        padding: 7px 8px 10px;
+      }
+
+      /* ---------- Controls ---------- */
+      section.panel {
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-radius: 12px;
+        padding: 14px;
+        margin-top: 14px;
+      }
+      section.panel h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .btn {
+        border: none;
+        border-radius: 9px;
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 10px 16px;
+        cursor: pointer;
+        min-height: 2.75rem;
+      }
+      .btn.ghost {
+        background: rgba(255,255,255,.14);
+        color: #fff;
+        border: 1px solid var(--panel-line);
+      }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .btn:active:not(:disabled) { transform: translateY(1px); }
+      .file-name {
+        font-size: 14px;
+        color: var(--ink-dim);
+        word-break: break-all;
+      }
+      label.field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13.5px;
+        color: var(--ink-dim);
+        flex: 1 1 120px;
+      }
+      label.field input {
+        font-family: "Archivo", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--field-bg);
+        border: 1px solid var(--panel-line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        width: 100%;
+      }
+      .status {
+        margin-top: 12px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        min-height: 1.4em;
+      }
+      .abar {
+        height: 10px;
+        background: rgba(0,0,0,.35);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 10px;
+        display: none;
+      }
+      .abar > div {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+      }
+      .note-count { font-size: 13.5px; color: var(--ink-dim); margin-top: 8px; }
+      .honest {
+        background: var(--warn-bg);
+        border-radius: 12px;
+        padding: 13px 14px;
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #fff;
+      }
+      .honest b { color: var(--accent); }
+      .howto { font-size: 14px; line-height: 1.75; color: var(--ink-dim); margin: 6px 0 0; padding-left: 20px; }
+      .howto li { margin-bottom: 2px; }
+      .stem-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        padding: 10px 0; border-top: 1px solid var(--panel-line);
+      }
+      .stem-name { font-weight: 700; font-size: 16px; min-width: 92px; }
+      .btn.small { padding: 7px 12px; font-size: 13.5px; min-height: 2.25rem; }
+      .btn.small.on { background: #ffd34d; color: #17171d; border-color: transparent; }
+      .stem-transport { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; flex-wrap: wrap; }
+      @media (max-width: 520px) {
+        .player-top { gap: 4px; padding: 8px 6px 6px; }
+        .play-btn { width: 42px; height: 42px; }
+        .play-btn svg { width: 26px; height: 26px; }
+        .speeds button { padding: 5px 9px; font-size: 13.5px; }
+        .time-chip { min-width: 0; font-size: 11.5px; white-space: nowrap; }
+        canvas#staff { height: 200px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== App logo (Ember playing guitar) ===== -->
+      <header class="app-brand">
+        <img src="data:image/webp;base64,UklGRkgEAABXRUJQVlA4IDwEAAAQEwCdASpAAEAAPmEkkEWkIaGWDVWYQAYEtjQ4KL4QDqlvodJ4sbqMzOhAbYzzAecd6ON5L9ADpLv85QO+WaIE44OpnASrl5J0DGcX6a9gP9ZutH6PDR9GA6mO/R5BRpyX9ku/JHs3k/Ng/7nKZdFppAyhpEs6Sv+u8lnhDRe3xXKFyn/s73qH2kkWwXhspLl8Qw27lbgRYgGOiefKIxH4AAD+/fE/XfXn+E5OflfNENrll4r2/XobuU9/K+OaXhTgB3oNABxPeJHI/eBd83WkD5+F7vMVPDSOtRExlFx1xrhFw1eDb+hpY9ACTMLElrgJnWfyjb0uHnei0q9BnoG95C0BpzHeUQJ9JlDHBE94JfLBtz1eB8M8yFqD78Daiem91tiHL8TIZb/qTslfVH30nSCEPZf8Jvlnu4yzo4LkJ0Q959DmSWCKu0M1OT1f6ZuQgJO7Poe1Wxl6FfM9OU2K+1OPB/ol8ALCqYsybqywtDUmCt9ialzXnWL0H+/yx8Z0UbVCoVwlMrUqGDRSxRFOuk1moFqAxObIGzm+7C7oOgWrfygHl3QASpPKL07P++EfXiKRVdVv1TbSzI1smtWg1IQFuWVIiTfAv1ZFfANZr69XW2wHpzKyqP0dRaWVSe/Ia4idOl+Jn+ifpaTX9h7FEfc7fM9779mnAInl3+3SwPWgJ08iy0u3aDThyWpIJPn1RYFhgoarmhiGv3u5zBkuZAbXxjdYKLz4gl2H0yDTiNtWkf1JLBVVS9UL1JKDFV/YEHWe5iMGEqgPMVH8e2c5Vo3EYPf1agBcQQhxPGO8WaBsi4WcyUHCsV6aLQYRojkUoVvtaKfiZZBY27nxEaXsZfwVXMIQUbGJlWnDC406C+aFsv3ON3Aix6N1ArPaGfXLmZjHgz1T6rCRDFJ5mgjnTGhsp2oNOFjIMGsmhqp95ksDx8hFy8ElQPA8qdnVBbh4eJzlzz1BivDKwUM17JvM8/dzUytKylo1kF2Ws/6lLBN3KtMNoZxSEusaw1edAW2sL+Dssi/Dp2kZ5w7oZPO1fYIgXXOYImM0YMVHHx3T04u8ttOWs36a89zhI4/9PQEGHYD0J1Lz/vWqh8mPT9LLmdjnb7LbejJ23IB9UuN6GaqSVukV9eZQRDc4EfZkQt0+iKVhWCzwV8VKQUiIoDrddr060dVMMcP7J5Kfg0hcmp4IvA3ATrb87AVVABW5yc9D9ETEON8AnW9nHTyluW989GhdzfDHK0GXDvMtg47Tq24BLRngnGMbwgzfrI56gRoe1dTk5obq1aaR5GTCAYeKa3HHLyH/04XZVN6bPx7dDjeEgAgf3GP4GPDnZGT/Kuolu9HVii4Y7fTsw4Xa59npFZHz/9hvzcaBbBtb64oTUd9qxwdr+/Ij2XKK346u4GfrLHpB9Jb8fjkspJANRgFjepM6WAN0zaP8mwAA" alt="Ember ဂီတာတီးနေသောပုံ — Guitar Tab Player logo" width="48" height="48" />
+        <div class="app-brand-text">
+          <h1>Guitar Tab Player</h1>
+          <p>သီချင်းဖိုင်ကနေ ဂီတာ / Bass Tab အလိုအလျောက် ထုတ်ပေးပါတယ်</p>
+        </div>
+      </header>
+
+      <!-- ===== Install / Home-screen shortcut ===== -->
+      <section class="panel" id="installPanel" style="margin-top:0">
+        <h2>📲 Home screen မှာ app အဖြစ် ထည့်ထားရန်</h2>
+        <div class="row">
+          <button class="btn" id="installBtn" type="button">📲 Install / Shortcut ထည့်ရန်</button>
+        </div>
+        <div class="status" id="installStatus">ခလုတ်နှိပ်လိုက်ရင် browser က Install မေးပါမယ်။ မမေးရင် လုပ်နည်းကို ဒီနေရာမှာ ပြပေးပါမယ်။</div>
+      </section>
+
+      <!-- ===== Player ===== -->
+      <div class="player" aria-label="Tab player">
+        <div class="play-progress"><div id="playProg"></div></div>
+        <div class="player-top">
+          <button class="play-btn" id="playBtn" aria-label="Play / Pause" disabled>
+            <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="speeds" role="group" aria-label="Speed">
+            <button type="button" data-rate="0.6">60%</button>
+            <button type="button" data-rate="0.8">80%</button>
+            <button type="button" data-rate="1" class="on">100%</button>
+            <button type="button" data-rate="1.2">120%</button>
+          </div>
+          <div class="time-chip" id="timeChip">0:00 / 0:00</div>
+        </div>
+        <div class="staff-box">
+          <canvas id="staff"></canvas>
+        </div>
+        <div class="staff-hint">Tab ကို နှိပ်လိုက်ရင် အဲဒီနေရာကနေ ပြန်ဖွင့်မယ် · နှေးနှေးလေ့ကျင့်ချင်ရင် speed လျှော့ပါ</div>
+      </div>
+
+      <audio id="audio" preload="auto" style="display:none"></audio>
+
+      <!-- ===== Load & analyze ===== -->
+      <section class="panel">
+        <h2>၁ · သီချင်းဖိုင် ထည့်ပါ</h2>
+        <div class="row">
+          <label class="btn" for="fileInput">📁 MP3 / MP4 ရွေးရန်</label>
+          <input id="fileInput" type="file" accept="audio/*,video/mp4,video/*,.mp3,.mp4,.m4a,.wav" hidden />
+          <button class="btn ghost" id="testBtn" type="button">🎵 စမ်းသပ်အသံနဲ့ စမ်းကြည့်ရန်</button>
+        </div>
+        <div class="file-name" id="fileName">ဖိုင် မရွေးရသေးပါ</div>
+
+        <h2 style="margin-top:18px">၂ · အပိုင်းရွေးပါ — App က အလိုအလျောက် ရွေးပေးပါမယ်</h2>
+        <div class="row" style="margin-bottom:8px">
+          <button class="btn small" id="autoIntroBtn" type="button">🎵 Intro auto</button>
+          <button class="btn ghost small" id="autoSoloBtn" type="button">🎸 Solo auto</button>
+          <span id="autoLabel" style="font-size:14px;font-weight:700;color:#fff">Auto: ဖိုင်ထည့်ပြီးရင် အလိုအလျောက် ရွေးပေးပါမယ်</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--ink-dim)">
+          မှတ်ချက် — Solo auto သည် အသံအကျယ်ဆုံးနဲ့ အသံအတောက်ပဆုံး အပိုင်းကို ကြည့်ပြီး ခန့်မှန်းရွေးထားခြင်း ဖြစ်ပါတယ်၊ ၁၀၀% မမှန်နိုင်ပါ။
+          မှားနေရင် တခြားခလုတ်ကို နှိပ်ပါ (သို့) အောက်က စမည့်နေရာ / ကြာချိန်ကို ကိုယ်တိုင် ပြင်ထည့်ပါ။
+        </p>
+        <div class="row">
+          <label class="field">စမည့်နေရာ (စက္ကန့်)
+            <input id="rangeStart" type="number" min="0" step="1" value="0" inputmode="numeric" />
+          </label>
+          <label class="field">ကြာချိန် (စက္ကန့် · အများဆုံး 120)
+            <input id="rangeLen" type="number" min="5" max="120" step="1" value="60" inputmode="numeric" />
+          </label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="analyzeBtn" type="button" disabled>🎸 Tab ထုတ်ရန်</button>
+          <span class="note-count" id="noteCount"></span>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span style="font-size:13.5px;color:var(--ink-dim)">Tab ပုံစံ:</span>
+          <button class="btn ghost small on" id="leadModeBtn" type="button">🎸 Lead — note တစ်လုံးချင်း (solo အတွက်)</button>
+          <button class="btn ghost small" id="fullModeBtn" type="button">🎶 အပြည့် — chord ပါအကုန်</button>
+        </div>
+        <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ink-dim)">
+          Solo / Intro melody အတွက် “Lead” က အသံအကျယ်ဆုံး note တစ်လုံးပဲ ယူတာမို့ tab ပိုသန့်ပြီး ပိုမှန်ပါတယ်။
+          Tab ထုတ်ပြီးမှလည်း ပြန်ပြောင်းလို့ရပါတယ် — AI ပြန်လုပ်စရာ မလိုပါ။
+        </p>
+        <div class="abar" id="abar"><div id="abarFill"></div></div>
+        <div class="status" id="status">ဖိုင်တစ်ခု ရွေးပြီးရင် Tab ထုတ်နိုင်ပါပြီ။ ဖုန်းနှေးရင် အပိုင်းတိုတို (30 စက္ကန့်ခန့်) ခွဲထုတ်တာ ပိုမြန်ပါတယ်။</div>
+      </section>
+
+      <!-- ===== Stem separation (Demucs htdemucs_6s) ===== -->
+      <section class="panel" id="stemPanel">
+        <h2>၃ · Band အပြည့်ကနေ ဂီတာ + Bass ခွဲထုတ်ရန်</h2>
+        <p style="margin:0 0 10px; font-size:14px; line-height:1.7; color:var(--ink-dim)">
+          သီချင်းအပြည့် (drum / bass / အဆို ရောနေတာ) ကို AI (Demucs) နဲ့ ခွဲပြီး
+          <b style="color:#fff">ဂီတာ သီးသန့်</b> နဲ့ <b style="color:#fff">Bass သီးသန့်</b> အသံ ၂ ခု ပြန်ထုတ်ပေးပါတယ်။
+          အပေါ်က ရွေးထားတဲ့ အပိုင်း (စမည့်နေရာ + ကြာချိန်) အတိုင်းပဲ ခွဲမှာမို့ ပထမဆုံး
+          <b style="color:#fff">30 စက္ကန့်ခန့်</b> တိုတိုနဲ့ စမ်းပါ။
+        </p>
+        <div class="row">
+          <button class="btn" id="sepBtn" type="button" disabled>🎸🎵 ဂီတာ + Bass ခွဲထုတ်ရန်</button>
+        </div>
+        <div class="abar" id="sepBar"><div id="sepFill"></div></div>
+        <div class="status" id="sepStatus">ဖိုင်ထည့်ပြီးရင် ခွဲထုတ်နိုင်ပါပြီ။ ပထမဆုံးအကြိမ်မှာ AI model (~136 MB) ဒေါင်းလုဒ်လုပ်ရလို့ အင်တာနက် လိုပါတယ်။</div>
+
+        <div id="stemPlayers" style="display:none">
+          <div class="stem-transport">
+            <button class="play-btn" id="stemPlayBtn" aria-label="Stems Play / Pause">
+              <svg id="stemIcoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg id="stemIcoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <span style="font-size:14px">Stem ၂ ခု တပြိုင်နက် ဖွင့်ရန်</span>
+            <span class="time-chip" id="stemTime">0:00 / 0:00</span>
+          </div>
+          <div class="stem-row">
+            <span class="stem-name">🎸 ဂီတာ</span>
+            <button class="btn ghost small" id="gMute" type="button">Mute</button>
+            <button class="btn ghost small" id="gSolo" type="button">Solo</button>
+            <button class="btn small" id="gTab" type="button">ဒီ stem ကနေ Tab ထုတ်မယ်</button>
+          </div>
+          <div class="stem-row">
+            <span class="stem-name">🎵 Bass</span>
+            <button class="btn ghost small" id="bMute" type="button">Mute</button>
+            <button class="btn ghost small" id="bSolo" type="button">Solo</button>
+            <button class="btn small" id="bTab" type="button">ဒီ stem ကနေ Tab ထုတ်မယ်</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ghost small" id="mixBackBtn" type="button">↩ မူရင်း အသံအပြည့်သို့ ပြန်သွားရန်</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="honest">
+        <b>သိထားရန် —</b> အလိုအလျောက် tab ထုတ်ခြင်းသည် <b>ခန့်မှန်းချက်</b>သာ ဖြစ်သည်။
+        သန့်ရှင်းသော solo guitar အသံတစ်ခုတည်းတွင် အကောင်းဆုံး ရပြီး၊ drum / bass / အဆိုသံ ရောနေသော
+        full band သီချင်းများတွင် note အချို့ လွဲမှားနိုင်သည်။ ပထမဆုံးအကြိမ် သုံးရာတွင်
+        AI model ဒေါင်းလုဒ်လုပ်ရန် <b>အင်တာနက် လိုအပ်သည်</b>။ သင့်ဖိုင်များကို browser အတွင်း၌သာ
+        ဖတ်ပြီး မည်သည့် server သို့မှ upload မလုပ်ပါ။<br />
+        <b>Stem ခွဲထုတ်ခြင်း (Demucs) —</b> model ဖိုင် <b>~136 MB</b> ကို ပထမဆုံးအကြိမ် ဒေါင်းလုဒ်လုပ်ရပြီး
+        ခွဲထုတ်ခြင်းကို ဖုန်းပေါ်မှာပဲ တိုက်ရိုက်လုပ်တာမို့ <b>နှေးပါတယ်</b> — ဖုန်းနှေးရင် မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ်။
+        အရင် 30 စက္ကန့်ခန့် တိုတိုနဲ့ စမ်းပါ။ WebGPU မရတဲ့ ဖုန်းမှာ ပိုနှေးတဲ့ WASM နည်းနဲ့ ခွဲရပါမယ်။
+        ခွဲထုတ်တာလည်း ပြည့်စုံမှုမရှိပါ — အဆိုသံ / drum အနည်းငယ် ဂီတာ stem ထဲ ရောပါလာနိုင်တာ ပုံမှန်ပါပဲ။
+      </div>
+
+      <section class="panel">
+        <h2>သုံးနည်း</h2>
+        <ol class="howto">
+          <li>MP3 သို့မဟုတ် MP4 ဖိုင် ရွေးပါ (ဖုန်းထဲက သီချင်း / video ရပါတယ်)။</li>
+          <li>ဖိုင်ထည့်လိုက်တာနဲ့ App က Intro အပိုင်းကို အလိုအလျောက် ရွေးပေးပါမယ်။ Solo လိုချင်ရင် “🎸 Solo auto” နှိပ်ပါ — ကိုယ်တိုင် ပြင်ချင်ရင်တော့ စမည့်နေရာ / ကြာချိန်ကို လက်နဲ့ ပြောင်းနိုင်ပါတယ်။</li>
+          <li>“Tab ထုတ်ရန်” နှိပ်ပြီး စောင့်ပါ။ ဖုန်းပေါ်မှာ တိုက်ရိုက် တွက်ချက်တာမို့ အပိုင်းရှည်ရင် မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ်။</li>
+          <li>Tab ရရင် Play နှိပ်ပြီး အသံနဲ့အတူ လိုက်တီးပါ။ Speed ကို 60% ထိ လျှော့ပြီး နှေးနှေး လေ့ကျင့်နိုင်ပါတယ်။</li>
+          <li>Band အပြည့် သီချင်းဆိုရင် အရင် “ဂီတာ + Bass ခွဲထုတ်” နှိပ်ပြီး ရလာတဲ့ ဂီတာ stem ကနေ Tab ထုတ်ရင် ပိုမှန်ပါတယ်။ Bass သီးသန့် လေ့ကျင့်ချင်ရင် Bass stem ကနေ Bass tab ထုတ်နိုင်ပါတယ်။</li>
+        </ol>
+      </section>
+
+    </div>
+
+    <!-- ONNX Runtime Web — runs the Demucs stem-separation model in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.all.min.js"></script>
+
+    <!-- Basic Pitch (Spotify) — loaded at runtime from esm.sh, which
+         resolves TensorFlow.js and @tonejs/midi itself. Loaded with a
+         dynamic import from this classic script (no module script). -->
+    <script>
+      window.__bpLib = null;
+      window.__bpLoadError = null;
+      import('https://esm.sh/@spotify/basic-pitch@1.0.1').then(function (m) {
+        window.__bpLib = {
+          BasicPitch: m.BasicPitch,
+          outputToNotesPoly: m.outputToNotesPoly,
+          addPitchBendsToNoteEvents: m.addPitchBendsToNoteEvents,
+          noteFramesToTime: m.noteFramesToTime
+        };
+        document.dispatchEvent(new Event('bp-lib-ready'));
+      }).catch(function (err) {
+        window.__bpLoadError = err;
+      });
+    </script>
+
+    <script>
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var audio = $('audio');
+      var canvas = $('staff');
+      var ctx = canvas.getContext('2d');
+
+      var OPEN = [40, 45, 50, 55, 59, 64]; // low E .. high e
+      var STR_LABEL = ['E', 'A', 'D', 'G', 'B', 'e'];
+      var BASS_OPEN = [28, 33, 38, 43];    // bass E A D G
+      var BASS_LABEL = ['E', 'A', 'D', 'G'];
+
+      var state = {
+        buffer: null,        // decoded AudioBuffer of the whole file
+        fileName: '',
+        duration: 0,
+        rangeStart: 0,
+        rangeLen: 0,
+        notes: [],           // tab notes: {t, dur, s (0=lowE..5=highE), fret}
+        ready: false,
+        analyzing: false,
+        rate: 1,
+        strings: OPEN,       // open-string MIDIs of the current tab (guitar or bass)
+        strLabels: STR_LABEL,
+        bufferKind: 'mix',   // what state.buffer holds: 'mix' | 'guitar' | 'bass'
+        mixBuffer: null,     // the original uploaded file, decoded
+        mixUrl: '',          // object URL of the original file (for the player)
+        stems: null,         // {guitar: AudioBuffer, bass: AudioBuffer, start, len}
+        autoIntro: null,     // {start, len}
+        autoSolo: null,      // {start, len}
+        autoMode: null,      // 'intro' | 'solo' | null (manual)
+        rawNotes: null,      // cleaned note events from the last analysis (before string mapping)
+        tabKind: 'guitar',   // kind of the last analysis: 'guitar' | 'bass'
+        leadMode: true       // true = monophonic lead line only (cleaner solo tab)
+      };
+
+      var actx = null;
+      function audioCtx() {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        return actx;
+      }
+
+      function fmt(t) {
+        t = Math.max(0, Math.floor(t || 0));
+        return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+      }
+
+      function setStatus(msg) { $('status').textContent = msg; }
+
+      /* ---------------- install / home-screen shortcut ----------------
+         The page ships a real web-app manifest (data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzVhMGZiOCIsImRlc2NyaXB0aW9uIjoi4YCe4YCu4YCB4YC74YCE4YC64YC44YCW4YCt4YCv4YCE4YC64YCA4YCU4YCxIOGAguGAruGAkOGArCAvIEJhc3MgVGFiIOGAoeGAnOGAreGAr+GAoeGAnOGAu+GAseGArOGAgOGAuiDhgJHhgK/hgJDhgLrhgJXhgLHhgLjhgJDhgLLhgLcgYXBwIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLW1hc2thYmxlLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoibXkiLCJuYW1lIjoiR3VpdGFyIFRhYiBQbGF5ZXIiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiR3VpdGFyIFRhYiIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiM2ZDE0ZDYifQ==)
+         with PNG icons, so Chrome's "Add to Home screen / Install app" can
+         pick up the proper name and icon. When the browser fires
+         beforeinstallprompt we drive it from the button; otherwise the
+         button shows the manual steps (in-app webviews never fire it). */
+      var deferredInstallPrompt = null;
+      function setInstallStatus(m) { var el = $('installStatus'); if (el) el.textContent = m; }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        setInstallStatus('Install လုပ်လို့ ရပါပြီ — အပေါ်က ခလုတ်ကို နှိပ်ပြီး “Install” ကို ရွေးပါ။');
+      });
+      window.addEventListener('appinstalled', function () {
+        deferredInstallPrompt = null;
+        setInstallStatus('✓ Install ပြီးပါပြီ။ Home screen မှာ Guitar Tab ဆိုတဲ့ icon နဲ့ တွေ့ရပါမယ်။');
+      });
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+        setInstallStatus('✓ ဒီ app ကို Home screen ကနေ ဖွင့်ထားတာ ဖြစ်ပါတယ် — Install ပြီးသား ဖြစ်ပါတယ်။');
+      }
+      if ($('installBtn')) $('installBtn').addEventListener('click', function () {
+        if (deferredInstallPrompt) {
+          /* The saved BeforeInstallPromptEvent's show-install method —
+             this is the PWA install API, not the blocking window dialog
+             of a similar name. Kept as a bound method reference so the
+             distinction stays explicit in the source. */
+          var showInstallPrompt = deferredInstallPrompt.prompt;
+          showInstallPrompt.call(deferredInstallPrompt);
+          deferredInstallPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              setInstallStatus('✓ Install လုပ်နေပါတယ်… Home screen မှာ icon ပေါ်လာပါမယ်။');
+            } else {
+              setInstallStatus('Install မလုပ်ဖြစ်သေးပါ။ နောက်မှ ခလုတ်ပြန်နှိပ်ပြီး လုပ်နိုင်ပါတယ်။');
+            }
+            deferredInstallPrompt = null;
+          }).catch(function () { deferredInstallPrompt = null; });
+          return;
+        }
+        setInstallStatus('လုပ်နည်း — (၁) ဒီ page ကို Chrome browser နဲ့ ဖွင့်ပါ (Muse app အတွင်းကနေ ဖွင့်ထားရင် Install မရပါ — link ကို Chrome မှာ ပြန်ဖွင့်ပါ)။ ' +
+          '(၂) Chrome ညာဘက်အပေါ်က ⋮ (အစက် ၃ စက်) ကို နှိပ်ပါ။ (၃) “Add to Home screen” (သို့) “Install app” ကို ရွေးပါ။ ' +
+          '(၄) “Add / Install” နှိပ်ရင် Home screen မှာ Guitar Tab icon ပေါ်လာပါမယ်။');
+      });
+
+      /* ---------------- file loading ---------------- */
+      $('fileInput').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        loadFile(f);
+      });
+
+      function loadFile(f) {
+        setStatus('ဖိုင်ကို ဖတ်နေပါတယ်…');
+        $('fileName').textContent = f.name;
+        var url = URL.createObjectURL(f);
+        audio.src = url;
+        state.mixUrl = url;
+        var reader = new FileReader();
+        reader.onload = function () {
+          audioCtx().decodeAudioData(reader.result.slice(0), function (buf) {
+            setBuffer(buf, f.name);
+          }, function () {
+            setStatus('ဒီဖိုင်ကို မဖတ်နိုင်ပါ။ MP3 သို့မဟုတ် MP4 ဖိုင် ထပ်ရွေးကြည့်ပါ။');
+          });
+        };
+        reader.onerror = function () { setStatus('ဖိုင်ဖတ်ရာတွင် အမှားရှိပါတယ်။'); };
+        reader.readAsArrayBuffer(f);
+      }
+
+      /* ---------------- auto intro / solo detection ----------------
+         Plain JS on the decoded buffer, no network, no extra decode.
+         - RMS per 0.25s window, peakRMS, firstSound skips leading silence.
+         - Intro: from firstSound, up to 60s.
+         - Solo: 30s sliding window (step 5s), score = meanRMS * (0.7 + 0.3 * HF ratio),
+           HF ratio = first-difference energy / total energy (brightness proxy). */
+      function computeAutoSections(buf) {
+        try {
+          var data = buf.getChannelData(0);
+          var sr = buf.sampleRate;
+          var duration = buf.duration;
+          var winSamples = Math.max(1, Math.floor(sr * 0.25));
+          var nWin = Math.floor(data.length / winSamples);
+          if (nWin < 1) return null;
+          var rmsArr = new Float32Array(nWin);
+          var totArr = new Float64Array(nWin);
+          var diffArr = new Float64Array(nWin);
+          var peakRMS = 0;
+          for (var w = 0; w < nWin; w++) {
+            var base = w * winSamples;
+            var sum = 0, diffSum = 0, prev = data[base];
+            for (var i = 0; i < winSamples; i++) {
+              var v = data[base + i];
+              sum += v * v;
+              if (i > 0) { var d = v - prev; diffSum += d * d; }
+              prev = v;
+            }
+            var rms = Math.sqrt(sum / winSamples);
+            rmsArr[w] = rms;
+            totArr[w] = sum;
+            diffArr[w] = diffSum;
+            if (rms > peakRMS) peakRMS = rms;
+          }
+          var thresh = Math.max(0.02, 0.05 * peakRMS);
+          var firstIdx = 0;
+          for (var f = 0; f < nWin; f++) { if (rmsArr[f] > thresh) { firstIdx = f; break; } }
+          var firstSound = firstIdx * 0.25;
+
+          var intro;
+          if (duration - firstSound < 5) {
+            intro = { start: 0, len: Math.max(5, Math.floor(duration)) };
+          } else {
+            intro = { start: Math.floor(firstSound), len: Math.floor(Math.min(60, duration - firstSound)) };
+          }
+          if (intro.len < 5) intro.len = Math.min(60, Math.max(5, Math.floor(duration - intro.start)));
+          intro.len = Math.min(120, intro.len);
+
+          var solo = intro;
+          if (duration >= 60) {
+            var bestScore = -1, bestStart = firstSound;
+            for (var sStart = firstSound; sStart <= duration - 30 + 0.001; sStart += 5) {
+              var w0 = Math.floor(sStart / 0.25);
+              var w1 = Math.min(nWin, Math.floor((sStart + 30) / 0.25));
+              if (w1 <= w0) continue;
+              var meanRMS = 0, tot = 0, dif = 0;
+              for (var k = w0; k < w1; k++) { meanRMS += rmsArr[k]; tot += totArr[k]; dif += diffArr[k]; }
+              meanRMS = meanRMS / (w1 - w0);
+              var hf = tot > 0 ? dif / tot : 0;
+              if (hf > 1) hf = 1;
+              var score = meanRMS * (0.7 + 0.3 * hf);
+              if (score > bestScore) { bestScore = score; bestStart = sStart; }
+            }
+            solo = { start: Math.floor(bestStart), len: 30 };
+          }
+          return { intro: intro, solo: solo, firstSound: firstSound };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function updateAutoUI() {
+        var introBtn = $('autoIntroBtn'), soloBtn = $('autoSoloBtn'), label = $('autoLabel');
+        if (!introBtn || !soloBtn || !label) return;
+        var has = !!(state.autoIntro && state.autoSolo);
+        introBtn.disabled = !has;
+        soloBtn.disabled = !has;
+        introBtn.classList.toggle('on', has && state.autoMode === 'intro');
+        // .on styling is defined for .btn.small.on; for ghost button ensure visibility
+        if (has && state.autoMode === 'solo') { soloBtn.classList.add('on'); } else { soloBtn.classList.remove('on'); }
+        if (!has) {
+          label.textContent = 'Auto: ဖိုင်ထည့်ပြီးရင် အလိုအလျောက် ရွေးပေးပါမယ်';
+          return;
+        }
+        if (state.autoMode === 'solo' && state.autoSolo) {
+          label.textContent = 'Auto: Solo ဖြစ်နိုင်တဲ့ အပိုင်း ' + fmt(state.autoSolo.start) + '–' + fmt(state.autoSolo.start + state.autoSolo.len);
+        } else if (state.autoMode === 'intro' && state.autoIntro) {
+          label.textContent = 'Auto: Intro ' + fmt(state.autoIntro.start) + '–' + fmt(state.autoIntro.start + state.autoIntro.len);
+        } else {
+          // manual override
+          var ms = parseFloat($('rangeStart').value) || 0;
+          var ml = parseFloat($('rangeLen').value) || 0;
+          label.textContent = 'ကိုယ်တိုင်ရွေးထားတဲ့ အပိုင်း ' + fmt(ms) + '–' + fmt(ms + ml) + ' · Auto ပြန်သုံးချင်ရင် ခလုတ်နှိပ်ပါ';
+        }
+      }
+
+      function applyAuto(mode) {
+        var cand = mode === 'solo' ? state.autoSolo : state.autoIntro;
+        if (!cand) return;
+        state.autoMode = mode;
+        $('rangeStart').value = cand.start;
+        $('rangeLen').value = cand.len;
+        updateAutoUI();
+      }
+
+      function setBuffer(buf, name) {
+        stopStems();
+        if (!audio.paused) audio.pause();
+        state.buffer = buf;
+        state.mixBuffer = buf;
+        state.bufferKind = 'mix';
+        state.strings = OPEN;
+        state.strLabels = STR_LABEL;
+        state.stems = null;
+        state.fileName = name;
+        state.duration = buf.duration;
+        state.notes = [];
+        state.rawNotes = null;
+        state.ready = false;
+        var auto = computeAutoSections(buf);
+        if (auto) {
+          state.autoIntro = auto.intro;
+          state.autoSolo = auto.solo;
+          state.autoMode = 'intro';
+          $('rangeStart').value = auto.intro.start;
+          $('rangeLen').value = auto.intro.len;
+        } else {
+          state.autoIntro = null;
+          state.autoSolo = null;
+          state.autoMode = null;
+          $('rangeStart').value = 0;
+          $('rangeLen').value = Math.min(60, Math.max(5, Math.floor(buf.duration)));
+        }
+        updateAutoUI();
+        $('analyzeBtn').disabled = false;
+        $('sepBtn').disabled = false;
+        $('playBtn').disabled = true;
+        $('noteCount').textContent = '';
+        $('timeChip').textContent = '0:00 / ' + fmt(buf.duration);
+        $('stemPlayers').style.display = 'none';
+        $('sepBar').style.display = 'none';
+        setSepStatus('ဖိုင် ရပါပြီ။ အပေါ်က အပိုင်းအတိုင်း ဂီတာ + Bass ခွဲထုတ်နိုင်ပါပြီ။ ပထမဆုံးအကြိမ်မှာ AI model (~136 MB) ဒေါင်းလုဒ်လုပ်ရလို့ အင်တာနက် လိုပါတယ်။');
+        if (auto && auto.intro) {
+          setStatus('ဖိုင် ရပါပြီ — ကြာချိန် ' + fmt(buf.duration) + ' ။ Auto က Intro အပိုင်း ' + fmt(auto.intro.start) + '–' + fmt(auto.intro.start + auto.intro.len) + ' ကို ရွေးထားပါတယ်။ “Tab ထုတ်ရန်” ကို တန်းနှိပ်နိုင်ပါပြီ — Solo လိုချင်ရင် “Solo auto” နှိပ်ပါ။');
+        } else {
+          setStatus('ဖိုင် ရပါပြီ — ကြာချိန် ' + fmt(buf.duration) + ' ။ ခွဲခြမ်းမယ့် အပိုင်းရွေးပြီး “Tab ထုတ်ရန်” နှိပ်ပါ။');
+        }
+        drawStaff();
+      }
+
+      // Auto buttons + manual override
+      if ($('autoIntroBtn')) $('autoIntroBtn').addEventListener('click', function () { applyAuto('intro'); });
+      if ($('autoSoloBtn')) $('autoSoloBtn').addEventListener('click', function () { applyAuto('solo'); });
+      ['rangeStart', 'rangeLen'].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          // If the current values exactly match a candidate, keep that mode; otherwise manual
+          if (!state.autoIntro) return;
+          var s = parseFloat(el.value) || 0;
+          // check both fields together
+          var cs = parseFloat($('rangeStart').value) || 0;
+          var cl = parseFloat($('rangeLen').value) || 0;
+          if (state.autoIntro && cs === state.autoIntro.start && cl === state.autoIntro.len) state.autoMode = 'intro';
+          else if (state.autoSolo && cs === state.autoSolo.start && cl === state.autoSolo.len) state.autoMode = 'solo';
+          else state.autoMode = null;
+          updateAutoUI();
+        });
+      });
+      // Initial UI state (no file yet)
+      updateAutoUI();
+
+      /* ---------------- built-in test tone ---------------- */
+      $('testBtn').addEventListener('click', function () {
+        setStatus('စမ်းသပ်အသံ ထုတ်နေပါတယ်…');
+        var sr = 44100;
+        var melody = [57, 60, 62, 64, 67, 64, 62, 60, 57, 55, 57, 0, 64, 62, 60, 57];
+        var step = 0.42, total = melody.length * step + 0.6;
+        var off = new OfflineAudioContext(1, Math.ceil(sr * total), sr);
+        melody.forEach(function (midi, i) {
+          if (!midi) return;
+          var t = i * step + 0.05;
+          var freq = 440 * Math.pow(2, (midi - 69) / 12);
+          var osc = off.createOscillator(); osc.type = 'triangle'; osc.frequency.value = freq;
+          var osc2 = off.createOscillator(); osc2.type = 'sine'; osc2.frequency.value = freq * 2;
+          var g = off.createGain(); var g2 = off.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.55, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + step * 0.95);
+          g2.gain.setValueAtTime(0.0001, t);
+          g2.gain.exponentialRampToValueAtTime(0.16, t + 0.01);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + step * 0.6);
+          osc.connect(g); g.connect(off.destination);
+          osc2.connect(g2); g2.connect(off.destination);
+          osc.start(t); osc.stop(t + step);
+          osc2.start(t); osc2.stop(t + step);
+        });
+        off.startRendering().then(function (buf) {
+          var tu = URL.createObjectURL(bufferToWavBlob(buf));
+          audio.src = tu;
+          state.mixUrl = tu;
+          setBuffer(buf, 'စမ်းသပ်အသံ (A minor pentatonic လေ့ကျင့်ခန်း)');
+        }).catch(function () { setStatus('စမ်းသပ်အသံ ထုတ်လို့ မရပါ။'); });
+      });
+
+      function bufferToWavBlob(buf) {
+        var data = buf.getChannelData(0);
+        var n = data.length;
+        var ab = new ArrayBuffer(44 + n * 2);
+        var v = new DataView(ab);
+        function wstr(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+        wstr(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); wstr(8, 'WAVEfmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, buf.sampleRate, true); v.setUint32(28, buf.sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); wstr(36, 'data');
+        v.setUint32(40, n * 2, true);
+        for (var i = 0; i < n; i++) {
+          var s = Math.max(-1, Math.min(1, data[i]));
+          v.setInt16(44 + i * 2, s * 0x7FFF, true);
+        }
+        return new Blob([ab], { type: 'audio/wav' });
+      }
+
+      /* ---------------- transcription ---------------- */
+      var bpInstance = null;
+      function getBP() {
+        if (!window.__bpLib) return null;
+        if (!bpInstance) {
+          bpInstance = new window.__bpLib.BasicPitch(
+            'https://cdn.jsdelivr.net/npm/@spotify/basic-pitch@1.0.1/model/model.json');
+        }
+        return bpInstance;
+      }
+
+      $('analyzeBtn').addEventListener('click', function () {
+        if (!state.buffer || state.analyzing) return;
+        var start = Math.max(0, parseFloat($('rangeStart').value) || 0);
+        var len = Math.min(120, Math.max(5, parseFloat($('rangeLen').value) || 60));
+        if (start >= state.duration) { setStatus('စမည့်နေရာက ဖိုင်ကြာချိန်ထက် ကျော်နေပါတယ်။'); return; }
+        len = Math.min(len, state.duration - start);
+        state.rangeStart = start;
+        state.rangeLen = len;
+        analyze(start, len, state.buffer, state.bufferKind === 'bass' ? 'bass' : 'guitar');
+      });
+
+      function analyze(start, len, srcBuf, kind) {
+        var bp = getBP();
+        if (!bp) {
+          setStatus('AI model library ကို ဒေါင်းလုဒ်လုပ်နေဆဲ (သို့) အင်တာနက် မရှိပါ။ အင်တာနက် ဖွင့်ပြီး ခဏစောင့်၍ ထပ်နှိပ်ပါ။');
+          return;
+        }
+        state.analyzing = true;
+        $('analyzeBtn').disabled = true;
+        $('abar').style.display = 'block';
+        $('abarFill').style.width = '2%';
+        setStatus('အသံကို ပြင်ဆင်နေပါတယ်…');
+
+        var off = new OfflineAudioContext(1, Math.ceil(22050 * len), 22050);
+        var src = off.createBufferSource();
+        src.buffer = srcBuf;
+        src.connect(off.destination);
+        src.start(0, start, len);
+
+        off.startRendering().then(function (rendered) {
+          var pcm = rendered.getChannelData(0);
+          setStatus('AI နဲ့ note များ ရှာနေပါတယ်… ဖုန်းနှေးရင် ကြာနိုင်ပါတယ်၊ app ကို မပိတ်ပါနှင့်။');
+          var frames = [], onsets = [], contours = [];
+          return bp.evaluateModel(pcm, function (f, o, c) {
+            frames.push.apply(frames, f);
+            onsets.push.apply(onsets, o);
+            contours.push.apply(contours, c);
+          }, function (p) {
+            var pct = (p <= 1 ? p * 100 : p);
+            $('abarFill').style.width = Math.min(99, Math.max(2, pct)).toFixed(0) + '%';
+          }).then(function () {
+            var lib = window.__bpLib;
+            /* Stricter than the old 0.25 / 0.25 / 5 settings: those let
+               hundreds of short, quiet false notes through (drum hits,
+               vocal fragments, harmonics), which is what made the old tab
+               a dense wall of wrong pills. */
+            var raw = lib.noteFramesToTime(
+              lib.addPitchBendsToNoteEvents(contours,
+                lib.outputToNotesPoly(frames, onsets, 0.5, 0.35, 11)));
+            state.rawNotes = cleanNotes(raw, kind);
+            state.tabKind = kind;
+            applyTabFromRaw();
+            state.ready = state.notes.length > 0;
+            $('abarFill').style.width = '100%';
+            state.analyzing = false;
+            $('analyzeBtn').disabled = false;
+            if (state.ready) {
+              $('playBtn').disabled = false;
+              $('noteCount').textContent = 'Note ' + state.notes.length + ' လုံး တွေ့ပါတယ်';
+              setStatus((kind === 'bass' ? '🎵 Bass tab' : '🎸 Guitar tab') + ' ရပါပြီ။ Play နှိပ်ပြီး လိုက်တီးနိုင်ပါပြီ။ (ခန့်မှန်း tab ဖြစ်လို့ note အချို့ လွဲနိုင်ပါတယ်)');
+              audio.currentTime = start;
+              drawStaff();
+            } else {
+              setStatus('Note မတွေ့ပါ။ အသံ ပိုကြည်တဲ့ အပိုင်း (သို့) solo guitar သီးသန့် အပိုင်းနဲ့ ထပ်စမ်းကြည့်ပါ။');
+            }
+          });
+        }).catch(function (err) {
+          state.analyzing = false;
+          $('analyzeBtn').disabled = false;
+          $('abar').style.display = 'none';
+          setStatus('ခွဲခြမ်းရာတွင် အမှားရှိပါတယ်: ' + (err && err.message ? err.message : err));
+        });
+      }
+
+      /* Post-process Basic Pitch output into playable, believable notes:
+         playable range only, drop quiet/short junk, merge fragments of the
+         same pitch, and remove harmonic "ghost" notes (guitar harmonics
+         and vocal overtones the model hears as quieter notes +12/+24). */
+      function cleanNotes(raw, kind) {
+        var lo = kind === 'bass' ? 28 : 40;   // lowest open string (bass E1 / guitar E2)
+        var hi = kind === 'bass' ? 62 : 88;
+        var notes = raw.filter(function (n) {
+          return n.pitchMidi >= lo && n.pitchMidi <= hi &&
+                 n.amplitude >= 0.12 && (n.durationSeconds || 0) >= 0.07;
+        }).map(function (n) {
+          return {
+            startTimeSeconds: n.startTimeSeconds,
+            durationSeconds: n.durationSeconds || 0.15,
+            pitchMidi: n.pitchMidi,
+            amplitude: n.amplitude
+          };
+        });
+        notes.sort(function (a, b) {
+          return a.startTimeSeconds - b.startTimeSeconds || b.amplitude - a.amplitude;
+        });
+        /* merge fragments: same pitch restarting within 70 ms = one note */
+        var merged = [];
+        notes.forEach(function (n) {
+          var last = merged[merged.length - 1];
+          if (last && last.pitchMidi === n.pitchMidi &&
+              n.startTimeSeconds >= last.startTimeSeconds &&
+              n.startTimeSeconds - (last.startTimeSeconds + last.durationSeconds) < 0.07) {
+            var end = Math.max(last.startTimeSeconds + last.durationSeconds,
+                               n.startTimeSeconds + n.durationSeconds);
+            last.durationSeconds = end - last.startTimeSeconds;
+            last.amplitude = Math.max(last.amplitude, n.amplitude);
+          } else {
+            merged.push(n);
+          }
+        });
+        merged = merged.filter(function (n) { return n.durationSeconds >= 0.09; });
+        /* Harmonic-ghost suppression: a quieter note exactly 1 or 2 octaves
+           above a stronger note that starts at the same moment is almost
+           always that note's overtone, not a separately played note.
+           (Measured on a real recording: a pitch-77 "note" at amp 0.44
+           sitting on a pitch-53 note at amp 0.59 — the +24 case.) */
+        return merged.filter(function (n) {
+          for (var i = 0; i < merged.length; i++) {
+            var m = merged[i];
+            var interval = n.pitchMidi - m.pitchMidi;
+            if (m !== n && (interval === 12 || interval === 24) &&
+                Math.abs(n.startTimeSeconds - m.startTimeSeconds) < 0.06 &&
+                n.amplitude < m.amplitude * 0.8) return false;
+          }
+          return true;
+        });
+      }
+
+      /* Monophonic lead line: at any moment keep only the strongest note.
+         A clearly louder note starting mid-way cuts the previous one short;
+         quieter overlapping notes (harmony, bleed, chord wash) are dropped. */
+      function leadLine(notes) {
+        var out = [];
+        notes.forEach(function (n) {
+          var copy = {
+            startTimeSeconds: n.startTimeSeconds,
+            durationSeconds: n.durationSeconds,
+            pitchMidi: n.pitchMidi,
+            amplitude: n.amplitude
+          };
+          var cur = out[out.length - 1];
+          if (!cur) { out.push(copy); return; }
+          var curEnd = cur.startTimeSeconds + cur.durationSeconds;
+          if (n.startTimeSeconds >= curEnd - 0.02) { out.push(copy); return; }
+          if (n.amplitude >= cur.amplitude * 1.15) {
+            cur.durationSeconds = n.startTimeSeconds - cur.startTimeSeconds;
+            /* Cut to under 120 ms by an immediately louder onset = an
+               onset transient / harmonic blip, not a played note. */
+            if (cur.durationSeconds < 0.12) out.pop();
+            out.push(copy);
+          }
+        });
+        return out.filter(function (n) { return n.durationSeconds >= 0.09; });
+      }
+
+      /* (Re)build the tab from the stored cleaned notes — used after an
+         analysis and whenever the Lead/Full toggle is flipped, so switching
+         modes never re-runs the AI model. */
+      function applyTabFromRaw() {
+        if (!state.rawNotes) return;
+        var kind = state.tabKind;
+        if (kind === 'bass') { state.strings = BASS_OPEN; state.strLabels = BASS_LABEL; }
+        else { state.strings = OPEN; state.strLabels = STR_LABEL; }
+        var src = (state.leadMode && kind !== 'bass') ? leadLine(state.rawNotes) : state.rawNotes;
+        state.notes = toTab(src);
+        state.ready = state.notes.length > 0;
+        $('noteCount').textContent = state.ready ? ('Note ' + state.notes.length + ' လုံး တွေ့ပါတယ်') : '';
+        $('playBtn').disabled = !state.ready;
+        drawStaff();
+      }
+
+      function setLeadMode(on) {
+        state.leadMode = on;
+        $('leadModeBtn').classList.toggle('on', on);
+        $('fullModeBtn').classList.toggle('on', !on);
+        if (state.rawNotes) {
+          applyTabFromRaw();
+          setStatus(on
+            ? '🎸 Lead ပုံစံ — တစ်ချိန်တည်းမှာ အသံအကျယ်ဆုံး note တစ်လုံးပဲ ပြထားပါတယ် (solo အတွက် အသန့်ဆုံး)။'
+            : '🎶 အပြည့် ပုံစံ — chord note တွေ အပါအဝင် အားလုံး ပြထားပါတယ်။');
+        }
+      }
+      if ($('leadModeBtn')) $('leadModeBtn').addEventListener('click', function () { setLeadMode(true); });
+      if ($('fullModeBtn')) $('fullModeBtn').addEventListener('click', function () { setLeadMode(false); });
+
+      /* Map MIDI notes to string/fret, preferring small hand movement. */
+      function toTab(notes) {
+        var strs = state.strings;
+        var maxFret = strs.length === 4 ? 24 : 19;
+        var out = [];
+        var prevFret = 5, prevStr = 2;
+        notes.forEach(function (n) {
+          var best = null;
+          for (var s = 0; s < strs.length; s++) {
+            var fret = n.pitchMidi - strs[s];
+            if (fret < 0 || fret > maxFret) continue;
+            var cost = Math.abs(fret - prevFret) * 2 + (s === prevStr ? 0 : 1.5) + fret * 0.12;
+            if (!best || cost < best.cost) best = { s: s, fret: fret, cost: cost };
+          }
+          if (!best) return;
+          prevFret = best.fret; prevStr = best.s;
+          out.push({
+            t: n.startTimeSeconds,
+            dur: Math.max(0.14, n.durationSeconds || 0.2),
+            s: best.s, fret: best.fret
+          });
+        });
+        /* Drop a note if the same string is still busy with a louder/earlier one. */
+        var lastEnd = strs.map(function () { return -1; });
+        return out.filter(function (n) {
+          if (n.t < lastEnd[n.s] - 0.02) return false;
+          lastEnd[n.s] = n.t + n.dur;
+          return true;
+        });
+      }
+
+      /* ---------------- playback ---------------- */
+      $('playBtn').addEventListener('click', function () {
+        if (audio.paused) {
+          if (state.ready && (audio.currentTime < state.rangeStart || audio.currentTime > state.rangeStart + state.rangeLen - 0.1)) {
+            audio.currentTime = state.rangeStart;
+          }
+          audioCtx();
+          audio.play();
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener('play', function () {
+        $('icoPlay').style.display = 'none';
+        $('icoPause').style.display = 'block';
+      });
+      audio.addEventListener('pause', function () {
+        $('icoPlay').style.display = 'block';
+        $('icoPause').style.display = 'none';
+      });
+      audio.addEventListener('ended', function () {
+        $('icoPlay').style.display = 'block';
+        $('icoPause').style.display = 'none';
+      });
+
+      document.querySelectorAll('.speeds button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.speeds button').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          state.rate = parseFloat(b.getAttribute('data-rate'));
+          audio.playbackRate = state.rate;
+        });
+      });
+
+      canvas.addEventListener('pointerdown', function (e) {
+        if (!state.ready) return;
+        var rect = canvas.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var playheadX = rect.width * 0.22;
+        var rel = state.relTime() + (x - playheadX) / PX_PER_SEC;
+        rel = Math.max(0, Math.min(state.rangeLen - 0.05, rel));
+        audio.currentTime = state.rangeStart + rel;
+        drawStaff();
+      });
+
+      state.relTime = function () {
+        if (!state.ready) return 0;
+        return Math.max(0, Math.min(state.rangeLen, audio.currentTime - state.rangeStart));
+      };
+
+      /* ---------------- stem separation (Demucs htdemucs_6s, ONNX) ----------------
+         Model: StemSplitio/htdemucs-6s-onnx (MIT). The graph embeds the STFT,
+         so it takes raw stereo audio in and returns raw stems out:
+           input  "mix"   (1, 2, 343980) float32 @ 44.1 kHz  (7.8 s segment)
+           output "stems" (1, 6, 2, 343980), order:
+           [drums, bass, other, vocals, guitar, piano]
+         Longer audio is chunked with the reference overlap-add from the
+         model's infer.py: overlap = segment/4, linear crossfade window,
+         weighted average. Only the bass (idx 1) and guitar (idx 4) stems
+         are accumulated, to keep memory down on a phone. */
+      var DEMUCS_URL = 'https://huggingface.co/StemSplitio/htdemucs-6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx';
+      var SEG = 343980;
+      var demucsSession = null;
+      var demucsProvider = '';
+      var modelBuf = null;
+      var separating = false;
+
+      function setSepStatus(m) { $('sepStatus').textContent = m; }
+
+      function fetchModel() {
+        return fetch(DEMUCS_URL).then(function (resp) {
+          if (!resp.ok) throw new Error('model download HTTP ' + resp.status);
+          var total = parseInt(resp.headers.get('content-length') || '0', 10);
+          if (!resp.body || !resp.body.getReader) return resp.arrayBuffer();
+          var reader = resp.body.getReader();
+          var chunks = [], got = 0;
+          function pump() {
+            return reader.read().then(function (res) {
+              if (res.done) {
+                var all = new Uint8Array(got), off = 0;
+                chunks.forEach(function (c) { all.set(c, off); off += c.length; });
+                return all.buffer;
+              }
+              chunks.push(res.value); got += res.value.length;
+              setSepStatus('AI model ဒေါင်းလုဒ်လုပ်နေပါတယ်… ' + (got / 1048576).toFixed(0) +
+                (total ? ' / ' + (total / 1048576).toFixed(0) : '') + ' MB (ပထမဆုံးအကြိမ်သာ လိုပါတယ်)');
+              if (total) $('sepFill').style.width = Math.min(40, Math.round(got / total * 40)) + '%';
+              return pump();
+            });
+          }
+          return pump();
+        });
+      }
+
+      function createSession(forceWasm) {
+        var providers = (!forceWasm && navigator.gpu) ? ['webgpu', 'wasm'] : ['wasm'];
+        var ready = modelBuf ? Promise.resolve(modelBuf) : fetchModel().then(function (b) { modelBuf = b; return b; });
+        return ready.then(function (buf) {
+          /* Pass the downloaded buffer directly (no extra ~136 MB copy) and
+             drop our reference once the session owns it — holding both the
+             download buffer and a copy was a big part of the memory spike
+             that made the WASM runtime abort ("Aborted()") on phones. */
+          return ort.InferenceSession.create(buf, { executionProviders: providers, graphOptimizationLevel: 'disabled', enableCpuMemArena: false }).then(function (sess) {
+            demucsSession = sess;
+            demucsProvider = providers[0];
+            modelBuf = null;
+            return sess;
+          });
+        });
+      }
+
+      $('sepBtn').addEventListener('click', function () {
+        if (!state.mixBuffer || separating) return;
+        var start = Math.max(0, parseFloat($('rangeStart').value) || 0);
+        var len = Math.min(120, Math.max(5, parseFloat($('rangeLen').value) || 60));
+        if (start >= state.mixBuffer.duration) { setSepStatus('စမည့်နေရာက ဖိုင်ကြာချိန်ထက် ကျော်နေပါတယ်။'); return; }
+        len = Math.min(len, state.mixBuffer.duration - start);
+        separateStems(start, len, false);
+      });
+
+      function separateStems(start, len, wasmRetry) {
+        if (typeof ort === 'undefined') {
+          setSepStatus('ONNX runtime library မရသေးပါ — အင်တာနက် ဖွင့်ပြီး page ကို ပြန်ဖွင့်ကြည့်ပါ။');
+          return;
+        }
+        try { ort.env.wasm.numThreads = 1; } catch (e) {}  // no COOP/COEP on a static page → single-thread WASM
+        try { ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/'; } catch (e) {}
+        separating = true;
+        $('sepBtn').disabled = true;
+        $('sepBar').style.display = 'block';
+        $('sepFill').style.width = '1%';
+        stopStems();
+        setSepStatus('အသံကို ပြင်ဆင်နေပါတယ်…');
+
+        var SR = 44100;
+        var off = new OfflineAudioContext(2, Math.ceil(SR * len), SR);
+        var src = off.createBufferSource();
+        src.buffer = state.mixBuffer;
+        src.connect(off.destination);
+        src.start(0, start, len);
+
+        off.startRendering().then(function (rendered) {
+          var total = rendered.length;
+          var mixL = rendered.getChannelData(0);
+          var mixR = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : mixL;
+          return createSession(wasmRetry).then(function (sess) {
+            setSepStatus('AI နဲ့ ခွဲထုတ်နေပါတယ်… (' + (demucsProvider === 'webgpu' ? 'WebGPU' : 'WASM — နှေးနိုင်ပါတယ်') + ') app ကို မပိတ်ပါနှင့်။');
+            var overlap = Math.floor(SEG / 4);
+            var stride = SEG - overlap;
+            var nChunks = Math.max(1, Math.ceil(total / stride));
+            var win = new Float32Array(SEG);
+            for (var i = 0; i < SEG; i++) win[i] = 1;
+            for (var f = 0; f < overlap; f++) { var v = f / overlap; win[f] = v; win[SEG - 1 - f] = v; }
+            var bassAcc = [new Float32Array(total), new Float32Array(total)];
+            var gtrAcc = [new Float32Array(total), new Float32Array(total)];
+            var weight = new Float32Array(total);
+            var inputName = sess.inputNames[0];
+            var outputName = sess.outputNames[0];
+            var idx = 0;
+
+            function finish() {
+              var gBuf = audioCtx().createBuffer(2, total, SR);
+              var bBuf = audioCtx().createBuffer(2, total, SR);
+              var gc0 = gBuf.getChannelData(0), gc1 = gBuf.getChannelData(1);
+              var bc0 = bBuf.getChannelData(0), bc1 = bBuf.getChannelData(1);
+              for (var n = 0; n < total; n++) {
+                var wgt = Math.max(weight[n], 1e-8);
+                gc0[n] = gtrAcc[0][n] / wgt; gc1[n] = gtrAcc[1][n] / wgt;
+                bc0[n] = bassAcc[0][n] / wgt; bc1[n] = bassAcc[1][n] / wgt;
+              }
+              state.stems = { guitar: gBuf, bass: bBuf, start: start, len: len };
+              stemDur = len;
+              stemPlayer.offset = 0;
+              separating = false;
+              $('sepBtn').disabled = false;
+              $('sepFill').style.width = '100%';
+              $('stemPlayers').style.display = 'block';
+              $('stemTime').textContent = '0:00 / ' + fmt(len);
+              setSepStatus('ခွဲထုတ်ပြီးပါပြီ ✓ အောက်မှာ ဂီတာ / Bass သီးသန့် နားထောင်နိုင်ပြီး stem တစ်ခုချင်းကနေ Tab ထုတ်နိုင်ပါပြီ။ (အသံအနည်းငယ် ရောပါလာတာမျိုး ရှိနိုင်ပါတယ်)');
+            }
+
+            function runChunk() {
+              if (idx >= nChunks) { finish(); return Promise.resolve(); }
+              var cs = idx * stride;
+              var ce = Math.min(cs + SEG, total);
+              var clen = ce - cs;
+              var data = new Float32Array(2 * SEG);
+              for (var n = 0; n < clen; n++) { data[n] = mixL[cs + n]; data[SEG + n] = mixR[cs + n]; }
+              var feeds = {};
+              feeds[inputName] = new ort.Tensor('float32', data, [1, 2, SEG]);
+              return sess.run(feeds).then(function (out) {
+                var res = out[outputName].data;  // (1,6,2,SEG): idx = stem*2*SEG + ch*SEG + n
+                var bBase = 1 * 2 * SEG, gBase = 4 * 2 * SEG;
+                for (var n2 = 0; n2 < clen; n2++) {
+                  var w = win[n2], pos = cs + n2;
+                  weight[pos] += w;
+                  bassAcc[0][pos] += res[bBase + n2] * w;
+                  bassAcc[1][pos] += res[bBase + SEG + n2] * w;
+                  gtrAcc[0][pos] += res[gBase + n2] * w;
+                  gtrAcc[1][pos] += res[gBase + SEG + n2] * w;
+                }
+                /* Free the WASM-side tensors immediately: the output tensor
+                   alone is ~66 MB, and leaking one per chunk grew memory
+                   until the runtime aborted part-way through a song. */
+                try { out[outputName].dispose(); } catch (e) {}
+                try { feeds[inputName].dispose(); } catch (e) {}
+                idx++;
+                $('sepFill').style.width = (40 + Math.round(idx / nChunks * 60)) + '%';
+                setSepStatus('ခွဲထုတ်နေပါတယ်… အပိုင်း ' + idx + ' / ' + nChunks + (demucsProvider === 'wasm' ? ' — WASM နည်းမို့ နှေးပါမယ်၊ ခဏစောင့်ပါ' : ''));
+                return new Promise(function (r) { setTimeout(r, 10); }).then(runChunk);
+              });
+            }
+            return runChunk();
+          });
+        }).catch(function (err) {
+          if (!wasmRetry) {
+            /* Release the dead session and retry once with plain WASM.
+               This also covers phones with no WebGPU where the first
+               attempt was already WASM: with the model buffer freed and
+               per-chunk tensors disposed, the retry's memory peak is much
+               lower than the attempt that aborted. */
+            if (demucsSession && demucsSession.release) { try { demucsSession.release(); } catch (e) {} }
+            demucsSession = null;
+            separating = false;
+            setSepStatus('ပထမအကြိမ် မရလို့ မှတ်ဉာဏ် အနည်းဆုံး သုံးတဲ့ WASM နည်းနဲ့ ပြန်စမ်းနေပါတယ်…');
+            separateStems(start, len, true);
+            return;
+          }
+          separating = false;
+          $('sepBtn').disabled = false;
+          $('sepBar').style.display = 'none';
+          var rawMsg = (err && err.message ? err.message : String(err));
+          var hint = /abort|memory|out of/i.test(rawMsg)
+            ? ' — ဖုန်း မှတ်ဉာဏ် မလောက်လို့ ရပ်သွားတာပါ။ တခြား app တွေ ပိတ်ထားပြီး အပိုင်းတိုတို (30 စက္ကန့်) နဲ့ ပြန်စမ်းကြည့်ပါ။ Tab ပဲ လိုရင် ခွဲမထုတ်ဘဲ အပေါ်က “Tab ထုတ်ရန်” ကို တိုက်ရိုက် သုံးနိုင်ပါတယ်။'
+            : ' — အပိုင်းတိုတို (30 စက္ကန့်) နဲ့ ပြန်စမ်းကြည့်ပါ။';
+          setSepStatus('ခွဲထုတ်ရာတွင် အမှားရှိပါတယ်: ' + rawMsg + hint);
+        });
+      }
+
+      /* ---------------- stem playback (two buffers in sync) ---------------- */
+      var stemPlayer = { playing: false, offset: 0, startedAt: 0, sources: [], gains: [] };
+      var stemDur = 0;
+      var stemMute = { guitar: false, bass: false };
+      var stemSolo = { guitar: false, bass: false };
+
+      function applyStemGains() {
+        if (stemPlayer.gains.length !== 2) return;
+        var soloAny = stemSolo.guitar || stemSolo.bass;
+        stemPlayer.gains[0].gain.value = (!stemMute.guitar && (!soloAny || stemSolo.guitar)) ? 1 : 0;
+        stemPlayer.gains[1].gain.value = (!stemMute.bass && (!soloAny || stemSolo.bass)) ? 1 : 0;
+      }
+      function stopStemSources() {
+        stemPlayer.sources.forEach(function (s) { try { s.onended = null; s.stop(); } catch (e) {} });
+        stemPlayer.sources = []; stemPlayer.gains = [];
+      }
+      function syncStemIcon() {
+        var p = $('stemIcoPlay'), q = $('stemIcoPause');
+        if (!p || !q) return;
+        p.style.display = stemPlayer.playing ? 'none' : 'block';
+        q.style.display = stemPlayer.playing ? 'block' : 'none';
+      }
+      function startStems() {
+        if (!state.stems) return;
+        var ac = audioCtx();
+        stopStemSources();
+        ['guitar', 'bass'].forEach(function (nm) {
+          var s = ac.createBufferSource(); s.buffer = state.stems[nm];
+          var g = ac.createGain(); s.connect(g); g.connect(ac.destination);
+          stemPlayer.sources.push(s); stemPlayer.gains.push(g);
+        });
+        applyStemGains();
+        stemPlayer.sources.forEach(function (s) { s.start(0, stemPlayer.offset); });
+        stemPlayer.startedAt = ac.currentTime;
+        stemPlayer.playing = true;
+        stemPlayer.sources[0].onended = function () {
+          if (stemPlayer.playing) { stemPlayer.playing = false; stemPlayer.offset = 0; stopStemSources(); syncStemIcon(); }
+        };
+        syncStemIcon();
+      }
+      function pauseStems() {
+        if (!stemPlayer.playing) return;
+        stemPlayer.offset += audioCtx().currentTime - stemPlayer.startedAt;
+        stemPlayer.playing = false;
+        stopStemSources();
+        syncStemIcon();
+      }
+      function stopStems() {
+        stemPlayer.playing = false;
+        stemPlayer.offset = 0;
+        stopStemSources();
+        syncStemIcon();
+      }
+      function stemPos() {
+        if (!state.stems || !stemDur) return 0;
+        var p = stemPlayer.playing ? stemPlayer.offset + (audioCtx().currentTime - stemPlayer.startedAt) : stemPlayer.offset;
+        return Math.max(0, Math.min(p, stemDur));
+      }
+      function updateStemClock() {
+        if (!state.stems) return;
+        $('stemTime').textContent = fmt(stemPos()) + ' / ' + fmt(stemDur);
+      }
+
+      $('stemPlayBtn').addEventListener('click', function () {
+        if (!state.stems) return;
+        if (stemPlayer.playing) pauseStems();
+        else { if (stemPlayer.offset >= stemDur - 0.05) stemPlayer.offset = 0; startStems(); }
+      });
+      $('gMute').addEventListener('click', function () {
+        stemMute.guitar = !stemMute.guitar;
+        $('gMute').classList.toggle('on', stemMute.guitar);
+        applyStemGains();
+      });
+      $('bMute').addEventListener('click', function () {
+        stemMute.bass = !stemMute.bass;
+        $('bMute').classList.toggle('on', stemMute.bass);
+        applyStemGains();
+      });
+      $('gSolo').addEventListener('click', function () {
+        stemSolo.guitar = !stemSolo.guitar;
+        if (stemSolo.guitar) stemSolo.bass = false;
+        $('gSolo').classList.toggle('on', stemSolo.guitar);
+        $('bSolo').classList.toggle('on', stemSolo.bass);
+        applyStemGains();
+      });
+      $('bSolo').addEventListener('click', function () {
+        stemSolo.bass = !stemSolo.bass;
+        if (stemSolo.bass) stemSolo.guitar = false;
+        $('bSolo').classList.toggle('on', stemSolo.bass);
+        $('gSolo').classList.toggle('on', stemSolo.guitar);
+        applyStemGains();
+      });
+
+      /* ---------------- tab from a stem / back to the mix ---------------- */
+      function bufferToWav(buf) {
+        var ch = Math.min(2, buf.numberOfChannels);
+        var n = buf.length, sr = buf.sampleRate;
+        var blockAlign = ch * 2;
+        var ab = new ArrayBuffer(44 + n * blockAlign);
+        var v = new DataView(ab);
+        function wstr(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+        wstr(0, 'RIFF'); v.setUint32(4, 36 + n * blockAlign, true); wstr(8, 'WAVEfmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+        v.setUint32(24, sr, true); v.setUint32(28, sr * blockAlign, true);
+        v.setUint16(32, blockAlign, true); v.setUint16(34, 16, true); wstr(36, 'data');
+        v.setUint32(40, n * blockAlign, true);
+        var chans = [];
+        for (var c = 0; c < ch; c++) chans.push(buf.getChannelData(c));
+        for (var i = 0; i < n; i++) {
+          for (var c2 = 0; c2 < ch; c2++) {
+            var s = Math.max(-1, Math.min(1, chans[c2][i]));
+            v.setInt16(44 + (i * ch + c2) * 2, s * 0x7FFF, true);
+          }
+        }
+        return new Blob([ab], { type: 'audio/wav' });
+      }
+
+      function useStemForTab(kind) {
+        if (!state.stems || state.analyzing) return;
+        stopStems();
+        if (!audio.paused) audio.pause();
+        var buf = state.stems[kind];
+        audio.src = URL.createObjectURL(bufferToWav(buf));
+        state.buffer = buf;
+        state.bufferKind = kind;
+        state.duration = buf.duration;
+        state.notes = [];
+        state.rawNotes = null;
+        state.ready = false;
+        state.rangeStart = 0;
+        state.rangeLen = buf.duration;
+        $('rangeStart').value = 0;
+        $('rangeLen').value = Math.floor(buf.duration);
+        $('playBtn').disabled = true;
+        $('noteCount').textContent = '';
+        setStatus((kind === 'guitar' ? '🎸 ဂီတာ' : '🎵 Bass') + ' stem ကို player မှာ တင်လိုက်ပါပြီ — Tab ထုတ်နေပါတယ်…');
+        drawStaff();
+        analyze(0, buf.duration, buf, kind);
+      }
+      $('gTab').addEventListener('click', function () { useStemForTab('guitar'); });
+      $('bTab').addEventListener('click', function () { useStemForTab('bass'); });
+
+      $('mixBackBtn').addEventListener('click', function () {
+        if (!state.mixBuffer) return;
+        stopStems();
+        if (!audio.paused) audio.pause();
+        if (state.mixUrl) audio.src = state.mixUrl;
+        state.buffer = state.mixBuffer;
+        state.bufferKind = 'mix';
+        state.duration = state.mixBuffer.duration;
+        state.notes = [];
+        state.rawNotes = null;
+        state.ready = false;
+        state.strings = OPEN;
+        state.strLabels = STR_LABEL;
+        $('rangeStart').value = state.stems ? state.stems.start : 0;
+        $('rangeLen').value = state.stems ? Math.floor(state.stems.len) : Math.min(60, Math.floor(state.duration));
+        $('playBtn').disabled = true;
+        $('noteCount').textContent = '';
+        setStatus('မူရင်း အသံအပြည့်သို့ ပြန်ရောက်ပါပြီ။ “Tab ထုတ်ရန်” နဲ့ mix ကနေ ပြန် Tab ထုတ်နိုင်ပါတယ်။');
+        drawStaff();
+      });
+
+      /* ---------------- staff rendering ---------------- */
+      var PX_PER_SEC = 110;
+      var ROW_H = 30, TOP_PAD = 24;
+
+      function sizeCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawStaff() {
+        sizeCanvas();
+        var W = canvas.clientWidth, H = canvas.clientHeight;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--staff-bg') || '#17171d';
+        ctx.fillRect(0, 0, W, H);
+
+        var playheadX = W * 0.22;
+        var rel = state.relTime();
+
+        /* second gridlines */
+        ctx.strokeStyle = 'rgba(255,255,255,.07)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        var firstSec = Math.floor(rel - playheadX / PX_PER_SEC);
+        for (var sec = firstSec; sec < rel + (W - playheadX) / PX_PER_SEC + 1; sec++) {
+          if (sec < 0) continue;
+          var gx = playheadX + (sec - rel) * PX_PER_SEC;
+          ctx.moveTo(gx, 6); ctx.lineTo(gx, H - 6);
+        }
+        ctx.stroke();
+
+        /* string lines: top row = highest string, bottom = lowest */
+        var rows = state.strings.length;
+        var rowH = rows <= 4 ? 44 : ROW_H;
+        ctx.strokeStyle = 'rgba(200,200,210,.55)';
+        for (var r = 0; r < rows; r++) {
+          var y = TOP_PAD + r * rowH;
+          ctx.lineWidth = r === rows - 1 ? 2 : 1.2;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        /* string labels */
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.font = '700 12px Archivo, sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        for (var r2 = 0; r2 < rows; r2++) {
+          ctx.fillText(state.strLabels[rows - 1 - r2], 6, TOP_PAD + r2 * rowH);
+        }
+
+        if (!state.ready) {
+          ctx.fillStyle = 'rgba(255,255,255,.5)';
+          ctx.font = '15px "Noto Sans Myanmar", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Tab မရှိသေးပါ', W / 2 + 8, H / 2 + 28);
+          ctx.font = '13px "Noto Sans Myanmar", sans-serif';
+          ctx.fillText('အောက်မှာ ဖိုင်ထည့်ပြီး Tab ထုတ်ပါ', W / 2 + 8, H / 2 + 52);
+        } else {
+          /* notes */
+          state.notes.forEach(function (n) {
+            var x = playheadX + (n.t - rel) * PX_PER_SEC;
+            var w = Math.max(27, n.dur * PX_PER_SEC - 4);
+            if (x + w < 24 || x > W) return;
+            var row = (rows - 1) - n.s;
+            var y2 = TOP_PAD + row * rowH;
+            var live = Math.abs(n.t - rel) < 0.09;
+            ctx.fillStyle = live ? '#19d8b4' : '#e9e9ec';
+            roundRect(x, y2 - 12, w, 24, 7); ctx.fill();
+            ctx.fillStyle = '#17171d';
+            ctx.font = '800 15px Archivo, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(String(n.fret), x + w / 2, y2 + 1);
+          });
+          /* range-end marker */
+          var endX = playheadX + (state.rangeLen - rel) * PX_PER_SEC;
+          if (endX < W) {
+            ctx.strokeStyle = 'rgba(255,120,120,.6)';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.moveTo(endX, 6); ctx.lineTo(endX, H - 6); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        }
+
+        /* playhead */
+        ctx.fillStyle = '#17e6e6';
+        ctx.shadowColor = '#17e6e6';
+        ctx.shadowBlur = 12;
+        ctx.fillRect(playheadX - 1.5, 0, 3, H);
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(playheadX - 7, 0); ctx.lineTo(playheadX + 7, 0); ctx.lineTo(playheadX, 10);
+        ctx.closePath(); ctx.fill();
+
+        /* progress + time */
+        if (state.ready && state.rangeLen > 0) {
+          $('playProg').style.width = (rel / state.rangeLen * 100).toFixed(1) + '%';
+        } else {
+          $('playProg').style.width = '0%';
+        }
+        if (state.duration) {
+          $('timeChip').textContent = fmt(audio.currentTime || 0) + ' / ' + fmt(state.duration);
+        }
+
+        /* stop at range end */
+        if (state.ready && !audio.paused && audio.currentTime >= state.rangeStart + state.rangeLen) {
+          audio.pause();
+        }
+
+        updateStemClock();
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function loop() {
+        drawStaff();
+        requestAnimationFrame(loop);
+      }
+      window.addEventListener('resize', drawStaff);
+      requestAnimationFrame(loop);
+      drawStaff();
+    </script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
