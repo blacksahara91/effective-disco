@@ -1,0 +1,24 @@
+{
+  "name": "Guitar Tab Player",
+  "short_name": "Tab Player",
+  "description": "mp3/mp4 ကနေ ဂီတာ tab ထုတ်ပေးတဲ့ app — Intro/Solo auto ရွေး၊ ဂီတာ + Bass ခွဲထုတ်",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5710ab",
+  "theme_color": "#6d14d6",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
